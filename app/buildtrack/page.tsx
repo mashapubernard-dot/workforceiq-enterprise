@@ -76,8 +76,8 @@ export default function BuildTrackPage() {
   const done = tasks.filter(x=>x.is_done).length;
   const progress = tasks.length ? Math.round(done/tasks.length*100) : 0;
   const spent = expenses.reduce((s,x)=>s+Number(x.amount),0);
-  const canEdit = ["Administrator","Supervisor","Team Leader","Super Admin","Platform Super Admin"].includes(role);
-  const canDelete = ["Administrator","Supervisor","Team Leader","Super Admin","Platform Super Admin"].includes(role);
+  const canEdit = ["Employee","Administrator","Supervisor","Team Leader","Super Admin","Platform Super Admin"].includes(role);
+  const canDelete = ["Employee","Administrator","Supervisor","Team Leader","Super Admin","Platform Super Admin"].includes(role);
   const tabs = ["Overview","Projects","Tasks","Parts","Expenses","Journal"];
 
   async function insert(table:string,values:Record<string,unknown>) {
