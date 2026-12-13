@@ -1051,10 +1051,11 @@ export default function Home() {
       const current = stored ? JSON.parse(stored) : [];
       const favorites = Array.isArray(current) ? current : [];
       if (!favorites.includes("Advanced Platform")) favorites.push("Advanced Platform");
+      if (!favorites.includes("BUILDTRACK")) favorites.push("BUILDTRACK");
       setFavoriteTabs(favorites);
       window.localStorage.setItem("workforceiq_favorite_tabs", JSON.stringify(favorites));
     } catch {
-      setFavoriteTabs(["Advanced Platform"]);
+      setFavoriteTabs(["Advanced Platform", "BUILDTRACK"]);
     }
   }, []);
  
