@@ -46,6 +46,7 @@ import {
   Menu,
   Star,
   Receipt,
+  CarFront,
 } from "lucide-react";
 import { supabase } from "../supabase/client";
 import OperationsControlPanel from "./OperationsControlPanel";
@@ -322,6 +323,19 @@ const allNavItems = [
     color: "from-slate-500 to-gray-700",
     light: "bg-slate-50 text-slate-700 border-slate-200",
     iconBg: "bg-slate-100 text-slate-600",
+  },
+  {
+    name: "BUILDTRACK",
+    icon: CarFront,
+    roles: [
+      "Administrator",
+      "Supervisor",
+      "Team Leader",
+      "Employee",
+    ] as Role[],
+    color: "from-orange-500 to-amber-500",
+    light: "bg-orange-50 text-orange-700 border-orange-200",
+    iconBg: "bg-orange-100 text-orange-600",
   },
   {
     name: "Asset Management",
@@ -4535,7 +4549,7 @@ export default function Home() {
                 canAccess(
                   profile.role,
                   item.name
-                )
+                )&& (item.name !== "BUILDTRACK" || profile.orgName === "LemontreeCorp")
             )
             .map(
               (item) => {
@@ -4562,6 +4576,8 @@ export default function Home() {
                       onClick={() => {
                         if (item.name === "Dialer") {
                           router.push("/dialer");
+                        } else if (item.name === "BUILDTRACK") {
+                          router.push("/buildtrack");
                         } else {
                           setActiveTab(item.name);
                         }
@@ -4756,6 +4772,7 @@ export default function Home() {
                   (item) =>
                     profile &&
                     canAccess(profile.role, item.name) &&
+                    (item.name !== "BUILDTRACK" || profile.orgName === "LemontreeCorp") &&
                     favoriteTabs.includes(item.name)
                 ).length === 0 && (
                   <button
@@ -4774,6 +4791,7 @@ export default function Home() {
                         profile.role,
                         item.name
                       ) &&
+                      (item.name !== "BUILDTRACK" || profile.orgName === "LemontreeCorp") &&
                       favoriteTabs.includes(item.name)
                   )
                   .map(
@@ -4793,9 +4811,9 @@ export default function Home() {
                           onClick={() =>
                             item.name === "Dialer"
                               ? router.push("/dialer")
-                              : setActiveTab(
-                                  item.name
-                                )
+                              : item.name === "BUILDTRACK"
+                                ? router.push("/buildtrack")
+                                : setActiveTab(item.name)
                           }
                           className={`flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold border transition ${
                             active
