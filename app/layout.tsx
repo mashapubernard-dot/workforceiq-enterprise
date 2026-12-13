@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./global.css";
+import BuildTrackShortcut from "./BuildTrackShortcut";
 
 export const metadata: Metadata = {
   title: "WorkforceIQ Enterprise",
@@ -13,7 +14,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <BuildTrackShortcut />
+      </body>
     </html>
   );
 }
