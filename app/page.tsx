@@ -4549,7 +4549,7 @@ export default function Home() {
                 canAccess(
                   profile.role,
                   item.name
-                )&& (item.name !== "BUILDTRACK" || profile.orgName === "LemontreeCorp")
+                ) && (item.name !== "BUILDTRACK" || profile.orgName === "LemontreeCorp")
             )
             .map(
               (item) => {
